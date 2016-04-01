@@ -1,0 +1,44 @@
+= Installing and Configuring Light Site Manager
+
+We have to open some files and configure the path where the application will be served from.
+
+== htaccess on Apache
+
+Copy or rename htaccess_example to `.htaccess` and make sure you have something like this:
+
+    RewriteEngine ON
+    RewriteBase /projs/mynewsite/
+
+In the example above, `/` is the root directory where Apache is serving documents, `projs` is a subdirectory inside that root directory, and `mynewsite` is itself a subdirectory inside `projs`. Just make sure the path is correct. If you have a virtual host, it may be the case that you only need something like:
+
+    RewriteBase /
+
+TODO: perhaps rename ‘htaccess_example’ to ‘example_htaccess’ to match the naming convention of other example files in the project.
+
+== App Configuration
+
+Make a copy of `conf/example.inc.appconfig.php` and name it as `conf/inc.appconfig.php`. Make sure `base_url` is something like this:
+
+    'base_url' => 'http://localhost/projs/mynewsite'
+
+That configuration is used to build URLs in views, include css, javascript and other things.
+
+TODO: Find a way to detect if we are running locally or it is deployed on a server.
+
+
+== Database Configuration
+
+Make a copy of `conf/example.inc.dbconfig.php` and name it as `conf/inc.dbconfig.php` and then change the values of the array keys to match your database setup:
+
+    return [
+        'fetch' => PDO::FETCH_CLASS,
+        'db'    => 'pgsql',
+
+        'driver'   => 'pgsql',
+        'host'     => 'localhost',
+        'database' => 'myproj',
+        'username' => 'foobar',
+        'password' => '1234'
+    ];
+
+
